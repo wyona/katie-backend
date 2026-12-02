@@ -480,7 +480,7 @@ public class QuestionsController {
     @PostMapping(value = "/asked/thread-message",
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
-    @Operation(summary = "Add thread message(s) / response(s) to an originally asked question. The request body field 'message' is required, all other fields are optional. If multiple messages are submitted and no field 'messageSeparator' is provided, then one should use 'NEXT_MESSAGE' as message separator.", security = { @SecurityRequirement(name = "bearerAuth") })
+    @Operation(summary = "Add thread message(s) / response(s) to an originally asked question (e.g., using /api/v3/ask/{domain-id}). The request body field 'message' is required, all other fields are optional. If multiple messages are submitted and no field 'messageSeparator' is provided, then one should use 'NEXT_MESSAGE' as message separator.", security = { @SecurityRequirement(name = "bearerAuth") })
     public ResponseEntity<?> addThreadMessage(
             @Parameter(name = "client-message-id", description = "Client message / thread Id, e.g., 'I-260724-0119'", required = true)
             @RequestParam(value = "client-message-id", required = true) String threadId,

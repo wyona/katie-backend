@@ -44,6 +44,9 @@ import javax.mail.internet.MimeMessage;
 @DependsOn("IAMService")
 public class ContextService {
 
+    @Value("${generative.ai.embedding.optimized.summary.prompt}")
+    private String promptToGenerateEembeddingOptimizedSummary;
+
     @Value("${question.answer.implementation}")
     private DetectDuplicatedQuestionImpl defaultDetectDuplicatedQuestionImpl;
 
@@ -4341,7 +4344,7 @@ public class ContextService {
 
         try {
             AskedQuestion askedQuestion = dataRepositoryService.getQuestionByMessageId(threadId);
-            StringBuilder text = new StringBuilder("Question: " + askedQuestion.getQuestion() + "\nThread Answer(s): ");
+            StringBuilder text = new StringBuilder("Original Question: " + askedQuestion.getQuestion() + "\nThread Answer(s): ");
             String channelRequestId = askedQuestion.getChannelRequestId();
             log.info("Channel request Id: " + channelRequestId);
             String channelId = dataRepositoryService.getChannelId(askedQuestion);
@@ -4350,7 +4353,7 @@ public class ContextService {
                 log.info("Thread message: " + message);
                 text.append(message);
             }
-            log.info("Question / Thread Answer(s): " + text);
+            log.info(text.toString());
 
             String embeddingOptimizedSummary = getEmbeddingOptimizedSummary(domain, text.toString());
             log.info("Embedding-optimized summary: " + embeddingOptimizedSummary);
@@ -4368,8 +4371,9 @@ public class ContextService {
      * Generate embedding-optimized summary of question / answer(s) thread
      */
     private String getEmbeddingOptimizedSummary(Context domain, String questionAnswersThread) throws Exception {
-        String prompt = "Please generate an embedding-optimized summary intended for retrieval of the following question / answer(s) thread, whereas strip out ticket-specific details that don't generalize:";
-        prompt = prompt + "\n\n" + questionAnswersThread;
+        String prompt = promptToGenerateEembeddingOptimizedSummary + questionAnswersThread;
+
+        log.info("Prompt to generate embedding-optimized summary: " + prompt);
 
         CompletionImpl completionImpl = domain.getCompletionConfig(false).getCompletionImpl();
         GenerateProvider generateProvider = generativeAIService.getGenAIImplementation(completionImpl);
