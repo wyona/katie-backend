@@ -236,7 +236,7 @@ public class Utils {
         String plainText = stripHTML(html, true, true);
         //String plainText = convertHtmlToPlainText(html);
 
-        // TODO: According to C.Mueller@topdesk.comv the following HTML tags are supported: <i> , <em>, <b>, <strong>, <u>, <img>, <br>, <h5>, <h6>
+        // TODO: According to C.Mueller@topdesk.com the following HTML tags are supported: <i> , <em>, <b>, <strong>, <u>, <img>, <br>, <h5>, <h6>
 
         String topDeskHtml = plainText.replaceAll("\n", "<br>");
         return topDeskHtml;
