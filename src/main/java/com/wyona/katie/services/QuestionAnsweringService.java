@@ -361,12 +361,16 @@ public class QuestionAnsweringService {
     private ResponseAnswer includeFeedbackLinks(ResponseAnswer ra, Context domain, String logEntryUUID, String language) {
         String yes = messageSource.getMessage("feedback.yes", null, new Locale(language));
         String no = messageSource.getMessage("feedback.no", null, new Locale(language));
-        if (ra.getAnswerContentType().equals(ContentType.TEXT_PLAIN.toString())) {
-            ra.setAnswer(ra.getAnswer() + "\n\n---\n\n" + messageSource.getMessage("answer.helpful", null, new Locale(language)) + "\n\n" + yes + ": " + answerHelpfulLink(domain, logEntryUUID) + "\n\n" + no + ": " + answerNotHelpfulLink(domain, logEntryUUID));
-        } else if (ra.getAnswerContentType().equals(ContentType.TEXT_HTML.toString())) {
-            ra.setAnswer(ra.getAnswer() + "<p>" + messageSource.getMessage("answer.helpful", null, new Locale(language)) + "</p><p>" + yes + ": <a href=\"" + answerHelpfulLink(domain, logEntryUUID) + "\">" + answerHelpfulLink(domain, logEntryUUID) + "</a></p><p>" + no + ": <a href=\"" + answerNotHelpfulLink(domain, logEntryUUID) + "\">" + answerNotHelpfulLink(domain, logEntryUUID) + "</a></p>");
+        if (ra.getAnswerContentType() != null) {
+            if (ra.getAnswerContentType().equals(ContentType.TEXT_PLAIN.toString())) {
+                ra.setAnswer(ra.getAnswer() + "\n\n---\n\n" + messageSource.getMessage("answer.helpful", null, new Locale(language)) + "\n\n" + yes + ": " + answerHelpfulLink(domain, logEntryUUID) + "\n\n" + no + ": " + answerNotHelpfulLink(domain, logEntryUUID));
+            } else if (ra.getAnswerContentType().equals(ContentType.TEXT_HTML.toString())) {
+                ra.setAnswer(ra.getAnswer() + "<p>" + messageSource.getMessage("answer.helpful", null, new Locale(language)) + "</p><p>" + yes + ": <a href=\"" + answerHelpfulLink(domain, logEntryUUID) + "\">" + answerHelpfulLink(domain, logEntryUUID) + "</a></p><p>" + no + ": <a href=\"" + answerNotHelpfulLink(domain, logEntryUUID) + "\">" + answerNotHelpfulLink(domain, logEntryUUID) + "</a></p>");
+            } else {
+                log.warn("Include feedback links not supported for content type '" + ra.getAnswerContentType() + "'.");
+            }
         } else {
-            log.warn("Include feedback links not supported for content type '" + ra.getAnswerContentType() + "'.");
+            log.warn("Response answer '" + ra.getUuid() + "' has no content type defined, therefore cannot include feedback links!");
         }
         return ra;
     }

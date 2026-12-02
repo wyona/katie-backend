@@ -519,6 +519,7 @@ public class QuestionsController {
                 contextService.saveThreadMessage(domain, channelId, channelRequestId, threadId, m);
             }
 
+            // INFO: Add thread messages as QnAs
             contextService.indexThreadMessages(domain, threadId);
 
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
