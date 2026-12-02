@@ -296,7 +296,7 @@ public class ClassificationService {
         int tokenValidityInSeconds = 259200; // INFO: 3 days valid, in case of a weekend
         String jwtToken = generateJWTAccessToken("/" + domain.getId() + "/classification/labels", JwtService.SCOPE_READ_LABELS, tokenValidityInSeconds);
 
-        sb.append("<p>" + messageSource.getMessage("labels.helpful", null, new Locale(language)) + "</p><p><a href=\"" + labelsHelpfulLink(domain, logEntryUUID) + "\">" + yes + "</a></p><p><a href=\"" + labelsNotHelpfulLink(domain, logEntryUUID, jwtToken) + "\">" + no + "</a></p>");
+        sb.append("<br><br>" + messageSource.getMessage("labels.helpful", null, new Locale(language)) + "<br><a href=\"" + labelsHelpfulLink(domain, logEntryUUID) + "\">" + yes + "</a><br><a href=\"" + labelsNotHelpfulLink(domain, logEntryUUID, jwtToken) + "\">" + no + "</a>");
         //sb.append("<p>" + messageSource.getMessage("labels.helpful", null, new Locale(language)) + "</p><p>" + yes + ": <a href=\"" + labelsHelpfulLink(domain, logEntryUUID) + "\">" + labelsHelpfulLink(domain, logEntryUUID) + "</a></p><p>" + no + ": <a href=\"" + labelsNotHelpfulLink(domain, logEntryUUID, jwtToken) + "\">" + labelsNotHelpfulLink(domain, logEntryUUID, jwtToken) + "</a></p>");
 
         return sb.toString();
