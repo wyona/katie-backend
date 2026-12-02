@@ -4301,9 +4301,10 @@ public class ContextService {
     }
 
     /**
+     * Save thread message persistently
      * @param channelRequestId Channel request Id, e.g. "3139c14f-ae63-4fc4-abe2-adceb67988af"
-     * @param threadId Thread Id, e.g. "1084254275661725697" in the case of Discord or "C045ZFM7PUH-1678626022.589689" in the case of Slack
-     * @param message Thread message, e.g. "Michael has 3 sons"
+     * @param threadId Thread Id, e.g., "I-260724-0119" in the case of TOPdesk or "1084254275661725697" in the case of Discord or "C045ZFM7PUH-1678626022.589689" in the case of Slack
+     * @param message Thread message, e.g., "Michael has 3 sons"
      */
     public void saveThreadMessage(Context domain, String channelId, String  channelRequestId, String threadId, String message) {
         File threadDir = domain.getChannelThreadDataPath(channelId, channelRequestId);
