@@ -260,7 +260,7 @@ public class ClassificationService {
      * @param language User / Moderator language
      * @return array of taxonomy terms (e.g. "birthdate", "michael") or classifications
      */
-    public PredictedLabelsResponse classifyText(Context domain, String text, String clientMessageId, int limit, String language, User user) throws Exception {
+    public PredictedLabelsResponse classifyText(Context domain, String text, String clientMessageId, int limit, String language) throws Exception {
         HitLabel[] labels = predictLabels(domain, text, limit);
 
         String uuid = dataRepoService.logPredictedLabels(domain, text, clientMessageId, labels, domain.getClassifierImpl());
@@ -299,8 +299,11 @@ public class ClassificationService {
         sb.append("<br><br>" + messageSource.getMessage("labels.helpful", null, new Locale(language)) + "<br><a href=\"" + labelsHelpfulLink(domain, logEntryUUID) + "\">" + yes + "</a><br><a href=\"" + labelsNotHelpfulLink(domain, logEntryUUID, jwtToken) + "\">" + no + "</a>");
         //sb.append("<p>" + messageSource.getMessage("labels.helpful", null, new Locale(language)) + "</p><p>" + yes + ": <a href=\"" + labelsHelpfulLink(domain, logEntryUUID) + "\">" + labelsHelpfulLink(domain, logEntryUUID) + "</a></p><p>" + no + ": <a href=\"" + labelsNotHelpfulLink(domain, logEntryUUID, jwtToken) + "\">" + labelsNotHelpfulLink(domain, logEntryUUID, jwtToken) + "</a></p>");
 
-        return sb.toString();
-        //return Utils.convertHtmlToTOPdeskHtml(sb.toString());
+        if (true) {
+            return sb.toString();
+        } else {
+            return Utils.convertHtmlToTOPdeskHtml(sb.toString());
+        }
     }
 
     /**

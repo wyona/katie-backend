@@ -91,7 +91,7 @@ public class MCPRetrievalService {
             boolean includeFeedbackLinks = false;
             ContentType answerContentType = null;
             String remoteAddress = null; // getRemoteAddress(request);
-            java.util.List<ResponseAnswer> responseAnswers = qaService.getAnswers(question, null, false, classifications, messageId, domain, new Date(), remoteAddress, ChannelType.UNDEFINED, channelRequestId, 10, 0, checkAuthorization, answerContentType, includeFeedbackLinks, false, false);
+            java.util.List<ResponseAnswer> responseAnswers = qaService.getAnswers(question, null, false, classifications, messageId, domain, new Date(), remoteAddress, ChannelType.UNDEFINED, channelRequestId, 10, 0, checkAuthorization, answerContentType, Language.en, includeFeedbackLinks, false, false);
             return responseAnswers;
 
             /*

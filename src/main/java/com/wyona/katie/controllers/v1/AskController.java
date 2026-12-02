@@ -310,7 +310,7 @@ public class AskController {
             String channelRequestId = null; // TODO
             boolean includeFeedbackLinks = false;
             ContentType answerContentType = null;
-            java.util.List<ResponseAnswer> responseAnswers = qaService.getAnswers(question, null, false, classifications, messageId, domain, dateSubmitted, remoteAddress, ChannelType.UNDEFINED, channelRequestId, 10, 0, true, answerContentType, includeFeedbackLinks, false, false);
+            java.util.List<ResponseAnswer> responseAnswers = qaService.getAnswers(question, null, false, classifications, messageId, domain, dateSubmitted, remoteAddress, ChannelType.UNDEFINED, channelRequestId, 10, 0, true, answerContentType, Language.en, includeFeedbackLinks, false, false);
 
             if (responseAnswers != null) {
                 if (responseAnswers.size() > 0) {
@@ -577,7 +577,7 @@ public class AskController {
                         log.info("User '" + user.getId() + "' has neither role " + Role.ADMIN + ", nor is member of domain '" + domain.getId() + "', but answers of domain '" + domain.getId() + "' are generally public.");
                     }
                 }
-                return new ResponseEntity<>(classificationService.classifyText(domain, text.getMessage(), text.getMessageId(), _limit, requestedLanguage, user), HttpStatus.OK);
+                return new ResponseEntity<>(classificationService.classifyText(domain, text.getMessage(), text.getMessageId(), _limit, requestedLanguage), HttpStatus.OK);
             }
         } catch(AccessDeniedException e) {
             return new ResponseEntity<>(new Error("Access denied", "FORBIDDEN"), HttpStatus.FORBIDDEN);

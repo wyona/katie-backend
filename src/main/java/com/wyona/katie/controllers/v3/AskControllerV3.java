@@ -72,9 +72,9 @@ public class AskControllerV3 {
     public ResponseEntity<?> postQuestion(
             @Parameter(name = "domain-id", description = "Domain Id of knowledge base, for example 'b3158772-ac8f-4ec1-a9d7-bd0d3887fd9b', which contains its own set of questions/answers",required = true)
             @PathVariable(value = "domain-id", required = true) String domainId,
-            @Parameter(name = "limit", description = "Pagination: Limit the number of returned answers, e.g. return 10 answers", required = false)
+            @Parameter(name = "limit", description = "Pagination: Limit the number of returned answers, e.g., return 10 answers", required = false, schema = @Schema(type = "integer", defaultValue = "2"))
             @RequestParam(value = "limit", required = false) Integer limit,
-            @Parameter(name = "offset", description = "Pagination: Offset indicates the start of the returned answers, e.g. 0 for starting with the answer with the best ranking, whereas 0 also the default", required = false)
+            @Parameter(name = "offset", description = "Pagination: Offset indicates the start of the returned answers, e.g., 0 for starting with the answer with the best ranking, whereas 0 also the default", required = false, schema = @Schema(type = "integer", defaultValue = "0"))
             @RequestParam(value = "offset", required = false) Integer offset,
             //@Parameter(name = "question-and-optional-params", description = "The 'question' field is required, all other fields are optional, like for example content type accepted by client (e.g. 'text/plain' or 'text/x.topdesk-html', whereas default is 'text/html'), classification (one) resp. classifications (multiple), language of questioner, message Id of client which sent question to Katie, or contact information in case Katie does not know the answer and a human expert can send an answer to questioner", required = true)
             @RequestBody AskQuestionBody questionAndOptionalParams,
@@ -100,6 +100,7 @@ public class AskControllerV3 {
             webhookEchoContent = questionAndOptionalParams.getOptionalContactInfo().getWebhookEchoData();
         }
 
+        /*
         Integer _limit = 2;
         if (limit != null) {
             _limit = limit;
@@ -108,6 +109,7 @@ public class AskControllerV3 {
         if (offset != null) {
             _offset = offset;
         }
+         */
         boolean _includeFeedbackLinks = false;
         if (includeFeedbackLinks != null) {
             _includeFeedbackLinks = includeFeedbackLinks;
@@ -139,7 +141,7 @@ public class AskControllerV3 {
             _includePayloadData = questionAndOptionalParams.getIncludePayloadData();
         }
 
-        return getAnswers(question, questionAndOptionalParams.getPrivacyOptions(), classifications, questionAndOptionalParams.getPredictClassifications(), messageId, questionerLanguage, answerContentType, email, fcmToken, answerLinkType, domainId, _limit, _offset, _includeFeedbackLinks, questionAndOptionalParams.getIncludeClassifications(), _includePayloadData, request, response);
+        return getAnswers(question, questionAndOptionalParams.getPrivacyOptions(), classifications, questionAndOptionalParams.getPredictClassifications(), messageId, questionerLanguage, answerContentType, email, fcmToken, answerLinkType, domainId, limit, offset, _includeFeedbackLinks, questionAndOptionalParams.getIncludeClassifications(), _includePayloadData, request, response);
     }
 
     /**
@@ -277,7 +279,7 @@ public class AskControllerV3 {
             }
 
             // TODO: Return AskResponse (including meta info) instead list of ResponseAnswer
-            java.util.List<ResponseAnswer> responseAnswers = qaService.getAnswers(question, privacyOptions, predictClassifications, classifications, messageId, domain, dateSubmitted, AskController.getRemoteAddress(request), ChannelType.UNDEFINED, channelRequestId, _limit, _offset, true, answerContentType, includeFeedbackLinks, includeClassifications, includePayloadData);
+            java.util.List<ResponseAnswer> responseAnswers = qaService.getAnswers(question, privacyOptions, predictClassifications, classifications, messageId, domain, dateSubmitted, AskController.getRemoteAddress(request), ChannelType.UNDEFINED, channelRequestId, _limit, _offset, true, answerContentType, questionerLanguage, includeFeedbackLinks, includeClassifications, includePayloadData);
 
             if (responseAnswers != null) {
                 String questionUUID = null;

@@ -574,7 +574,7 @@ public class ContextService {
                 }
             }
 
-            PredictedLabelsResponse labels = classificationService.classifyText(domain, text, clientMessageId, limit, language, user);
+            PredictedLabelsResponse labels = classificationService.classifyText(domain, text, clientMessageId, limit, language);
             backgroundProcessService.updateProcessStatus(processId, "Text classified");
 
             if (labels.getPredictedLabels().length > 0) {

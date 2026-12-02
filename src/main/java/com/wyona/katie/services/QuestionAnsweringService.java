@@ -158,6 +158,7 @@ public class QuestionAnsweringService {
             int offset,
             boolean checkAuthorization,
             ContentType requestedAnswerContentType,
+            Language requestedLanguage,
             boolean includeFeedbackLinks,
             boolean includeClassifications,
             boolean includePayloadData) throws Exception {
@@ -196,7 +197,7 @@ public class QuestionAnsweringService {
                 }
                 int limitPredictedLabels = 3; // TODO: Make configurable
                 String questionLanguage = "en"; // TODO
-                predictedLabels = classificationService.classifyText(domain, question, messageId, limitPredictedLabels, questionLanguage, user).getPredictedLabels();
+                predictedLabels = classificationService.classifyText(domain, question, messageId, limitPredictedLabels, questionLanguage).getPredictedLabels();
             } catch (Exception e) {
                 // INFO: If no domain specific labels are configured, then an exception will be thrown, therefore catch it here
                 log.error(e.getMessage(), e);
@@ -315,8 +316,8 @@ public class QuestionAnsweringService {
             }
 
             if (includeFeedbackLinks && logEntryUUID != null) {
-                // TODO: Replace hard coded language by user / moderator language
-                ra = includeFeedbackLinks(ra, domain, logEntryUUID, "en");
+                log.warn("Include feedback links, whereas use language '" + requestedLanguage.toString() + "' for feedback links ...");
+                ra = includeFeedbackLinks(ra, domain, logEntryUUID, requestedAnswerContentType, new Locale(requestedLanguage.toString()));
             }
 
             if (requestedAnswerContentType != null) {
@@ -342,32 +343,38 @@ public class QuestionAnsweringService {
                     ra.setAnswer(Utils.convertHtmlToPlainText(ra.getAnswer()));
                     ra.setAnswerContentType(ContentType.TEXT_PLAIN); // WARN: This is overriding the content type of the answer, so if the answer is stored as JSON, then it will not be returned as JSON (see field "answerAsJson" or method getAnswerAsJson)
                 } else if (requestedAnswerContentType.equals(ContentType.TEXT_TOPDESK_HTML) && ra.getAnswerContentType().equals(ContentType.TEXT_HTML.toString())) {
-                    ra.setAnswer(Utils.convertHtmlToTOPdeskHtml(ra.getAnswer()));
+                    if (true) {
+                        ra.setAnswer(ra.getAnswer());
+                    } else {
+                        ra.setAnswer(Utils.convertHtmlToTOPdeskHtml(ra.getAnswer()));
+                    }
                     ra.setAnswerContentType(ContentType.TEXT_HTML); // WARN: This is overriding the content type of the answer, so if the answer is stored as JSON, then it will not be returned as JSON (see field "answerAsJson" or method getAnswerAsJson)
                 }
             } else {
                 log.error("Answer with UUID '" + ra.getUuid() + "' is null and therefore cannot be converted!");
             }
         } else {
-            log.warn("Answer content type of response answer '" + ra.getUuid() + "' is not defined!");
+            log.warn("Answer content type of response answer '" + ra.getUuid() + "' is not defined, therefore answer will not be converted!");
         }
         return ra;
     }
 
     /**
      * Add feedback links to response containing answer
-     * @param language User / Moderator language, e.g. "en" or "de"
+     * @param locale User / Moderator language, e.g. "en" or "de"
      */
-    private ResponseAnswer includeFeedbackLinks(ResponseAnswer ra, Context domain, String logEntryUUID, String language) {
-        String yes = messageSource.getMessage("feedback.yes", null, new Locale(language));
-        String no = messageSource.getMessage("feedback.no", null, new Locale(language));
-        if (ra.getAnswerContentType() != null) {
-            if (ra.getAnswerContentType().equals(ContentType.TEXT_PLAIN.toString())) {
-                ra.setAnswer(ra.getAnswer() + "\n\n---\n\n" + messageSource.getMessage("answer.helpful", null, new Locale(language)) + "\n\n" + yes + ": " + answerHelpfulLink(domain, logEntryUUID) + "\n\n" + no + ": " + answerNotHelpfulLink(domain, logEntryUUID));
-            } else if (ra.getAnswerContentType().equals(ContentType.TEXT_HTML.toString())) {
-                ra.setAnswer(ra.getAnswer() + "<p>" + messageSource.getMessage("answer.helpful", null, new Locale(language)) + "</p><p>" + yes + ": <a href=\"" + answerHelpfulLink(domain, logEntryUUID) + "\">" + answerHelpfulLink(domain, logEntryUUID) + "</a></p><p>" + no + ": <a href=\"" + answerNotHelpfulLink(domain, logEntryUUID) + "\">" + answerNotHelpfulLink(domain, logEntryUUID) + "</a></p>");
+    private ResponseAnswer includeFeedbackLinks(ResponseAnswer ra, Context domain, String logEntryUUID, ContentType requestedAnswerContentType, Locale locale) {
+        String yes = messageSource.getMessage("feedback.yes", null, locale);
+        String no = messageSource.getMessage("feedback.no", null, locale);
+        if (requestedAnswerContentType != null) {
+            if (requestedAnswerContentType.equals(ContentType.TEXT_PLAIN)) {
+                ra.setAnswer(ra.getAnswer() + "\n\n---\n\n" + messageSource.getMessage("answer.helpful", null, locale) + "\n\n" + yes + ": " + answerHelpfulLink(domain, logEntryUUID) + "\n\n" + no + ": " + answerNotHelpfulLink(domain, logEntryUUID));
+            } else if (requestedAnswerContentType.equals(ContentType.TEXT_HTML)) {
+                ra.setAnswer(ra.getAnswer() + "<p>" + messageSource.getMessage("answer.helpful", null, locale) + "</p><p><a href=\"" + answerHelpfulLink(domain, logEntryUUID) + "\">" + yes + "</a></p><p><a href=\"" + answerNotHelpfulLink(domain, logEntryUUID) + "\">" + no + "</a></p>");
+            } else if (requestedAnswerContentType.equals(ContentType.TEXT_TOPDESK_HTML)) {
+                ra.setAnswer(ra.getAnswer() + "<br><br>" + messageSource.getMessage("answer.helpful", null, locale) + "<br><a href=\"" + answerHelpfulLink(domain, logEntryUUID) + "\">" + yes + "</a><br><a href=\"" + answerNotHelpfulLink(domain, logEntryUUID) + "\">" + no + "</a>");
             } else {
-                log.warn("Include feedback links not supported for content type '" + ra.getAnswerContentType() + "'.");
+                log.warn("Include feedback links not supported for content type '" + requestedAnswerContentType + "'.");
             }
         } else {
             log.warn("Response answer '" + ra.getUuid() + "' has no content type defined, therefore cannot include feedback links!");

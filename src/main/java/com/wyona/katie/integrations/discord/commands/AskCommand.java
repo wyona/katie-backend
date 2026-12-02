@@ -1,8 +1,6 @@
 package com.wyona.katie.integrations.discord.commands;
 
-import com.wyona.katie.models.ChannelType;
-import com.wyona.katie.models.Context;
-import com.wyona.katie.models.ResponseAnswer;
+import com.wyona.katie.models.*;
 import com.wyona.katie.services.ContextService;
 import com.wyona.katie.services.QuestionAnsweringService;
 import com.wyona.katie.services.Utils;
@@ -62,7 +60,7 @@ public class AskCommand implements SlashCommand {
             boolean checkAuthorization = false; // TODO
             String messageId = null; // TODO
             String channelRequestId = null; // TODO
-            List<ResponseAnswer> answers = qaService.getAnswers(question, null,false,null, messageId, domain, new Date(), null, ChannelType.UNDEFINED, channelRequestId, -1, -1, checkAuthorization, null, false, false, false);
+            List<ResponseAnswer> answers = qaService.getAnswers(question, null,false,null, messageId, domain, new Date(), null, ChannelType.UNDEFINED, channelRequestId, -1, -1, checkAuthorization, null, Language.en, false, false, false);
             if (answers != null && answers.size() > 0) {
                 topAnswer = answers.get(0).getAnswer();
             }
