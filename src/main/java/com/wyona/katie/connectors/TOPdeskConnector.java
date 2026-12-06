@@ -95,6 +95,8 @@ public class TOPdeskConnector implements Connector {
                 Hit hit = new Hit(getAnswerContainingErrorMsg(question.getSentence(), e.getMessage()), 0.0);
                 hits.add(hit);
             }
+        } else {
+            log.info("Get answers from TOPdesk connector disabled.");
         }
 
         return hits.toArray(new Hit[0]);
