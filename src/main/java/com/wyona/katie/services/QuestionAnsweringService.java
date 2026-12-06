@@ -665,12 +665,13 @@ public class QuestionAnsweringService {
         }
 
         for (PromptMessage msg : promptMessages) {
-            msg.setContent(msg.getContent().replaceAll("\\{\\{QUESTION\\}\\}", question.getSentence()));
+            // INFO: Use literal replace() instead of replaceAll(), because replaceAll() interprets '$' and '\' inside the replacement string (e.g. context containing "$" would throw "Illegal group reference")
+            msg.setContent(msg.getContent().replace("{{QUESTION}}", question.getSentence()));
             if (context != null) {
-                msg.setContent(msg.getContent().replaceAll("\\{\\{CONTEXT\\}\\}", context));
+                msg.setContent(msg.getContent().replace("{{CONTEXT}}", context));
             }
             if (url != null) {
-                msg.setContent(msg.getContent().replaceAll("\\{\\{URL\\}\\}", url));
+                msg.setContent(msg.getContent().replace("{{URL}}", url));
             }
         }
 
