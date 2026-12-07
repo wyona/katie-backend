@@ -3069,18 +3069,18 @@ public class ContextService {
     }
 
     /**
-     * Get particular asked question by UUID from database
+     * Get particular asked question by UUID from database and from file system (to get answer)
      * @param qid Question Id, e.g. "ded394f8-4a63-42a7-9180-20d8f4875662"
      */
     public AskedQuestion getAskedQuestionByUUID(String qid) throws Exception {
         AskedQuestion askedQuestion = dataRepositoryService.getAskedQuestionByUUID(qid);
 
-        if (askedQuestion.getQnaUuid() == null) {
-            Context domain = getContext(askedQuestion.getDomainId());
-            AskedQuestion aq = dataRepositoryService.getAskedQuestionFromFS(qid, domain);
-            if (aq != null) {
-                askedQuestion.setAnswer(aq.getAnswer());
-            }
+        Context domain = getContext(askedQuestion.getDomainId());
+        AskedQuestion aq = dataRepositoryService.getAskedQuestionFromFS(qid, domain);
+        if (aq != null) {
+            askedQuestion.setAnswer(aq.getAnswer());
+        } else {
+            log.warn("No answer found for asked question '" + qid + "' in domain '" + askedQuestion.getDomainId() + "'!");
         }
 
         return askedQuestion;
