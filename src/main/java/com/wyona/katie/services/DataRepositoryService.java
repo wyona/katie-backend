@@ -904,7 +904,7 @@ public class DataRepositoryService {
             domain.getAskedQuestionsDirectory().mkdir();
         }
 
-        // TODO: See AskedQuestion.java
+        // TODO: See com/wyona/katie/models/AskedQuestion.java
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode rootNode = mapper.createObjectNode();
         rootNode.put("uuid", uuid);
@@ -912,6 +912,7 @@ public class DataRepositoryService {
         rootNode.put("question", question);
         rootNode.put("qnaUuid", answerUUID);
         rootNode.put("answer", answer);
+        rootNode.put("score", score);
 
         try {
             File askedQuestionFile = getAskedQuestionFile(uuid, domain);
