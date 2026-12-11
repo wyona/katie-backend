@@ -105,7 +105,7 @@ public class AskedQuestion implements Serializable {
      *
      */
     public void setTimestamp(Date timestamp) {
-        log.info("TODO: Implement setter!");
+        this.timestamp = timestamp;
     }
 
     /**
@@ -147,7 +147,7 @@ public class AskedQuestion implements Serializable {
      *
      */
     public void setRemoteAddress(String remoteAddress) {
-        log.info("TODO: Implement setter!");
+        this.remoteAddress = remoteAddress;
     }
 
     /**
@@ -161,7 +161,7 @@ public class AskedQuestion implements Serializable {
      *
      */
     public void setQuestion(String question) {
-        log.info("TODO: Implement setter!");
+        this.question = question;
     }
 
     /**

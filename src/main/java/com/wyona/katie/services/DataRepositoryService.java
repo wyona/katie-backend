@@ -904,19 +904,10 @@ public class DataRepositoryService {
             domain.getAskedQuestionsDirectory().mkdir();
         }
 
-        // TODO: See com/wyona/katie/models/AskedQuestion.java
         ObjectMapper mapper = new ObjectMapper();
-        ObjectNode rootNode = mapper.createObjectNode();
-        rootNode.put("uuid", aq.getUUID());
-        rootNode.put("domainId", domain.getId());
-        rootNode.put("question", aq.getQuestion());
-        rootNode.put("qnaUuid", aq.getQnaUuid());
-        rootNode.put("answer", aq.getAnswer());
-        rootNode.put("score", aq.getScore());
-
         try {
             File askedQuestionFile = getAskedQuestionFile(aq.getUUID(), domain);
-            mapper.writeValue(askedQuestionFile, rootNode);
+            mapper.writeValue(askedQuestionFile, aq);
         } catch (Exception e) {
             log.error(e.getMessage(), e);
         }
