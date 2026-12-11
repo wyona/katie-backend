@@ -876,8 +876,12 @@ public class DataRepositoryService {
             _scoreThreshold = scoreThreshold;
         }
 
+        AskedQuestion aq = new AskedQuestion(uuid, domain.getId(), question, classifications, remoteAddress, dateSubmitted, username, answerUUID, score,  scoreThreshold, permissionStatus, moderationStatus, channelType, channelRequestId, offset);
+        aq.setAnswer(answer);
+        aq.setClientMessageId(messageId);
+
         insertQuestionAsked(uuid, question, _classifications, messageId, remoteAddress, dateSubmitted, domain.getId(), username, answerUUID, score, _scoreThreshold, permissionStatus, moderationStatus, channelType, channelRequestId, offset);
-        saveQuestionAsked(uuid, question, _classifications, messageId, remoteAddress, dateSubmitted, domain, username, answerUUID, answer, score, _scoreThreshold, permissionStatus, moderationStatus, channelType, channelRequestId, offset);
+        saveQuestionAsked(domain, aq);
 
         return uuid;
     }
@@ -894,12 +898,8 @@ public class DataRepositoryService {
 
     /**
      * Save question asked, including answer, etc.
-     * @param uuid UUID of question
-     * @param question Asked question
-     * @param answerUUID UUID of answer / QnA
-     * @param answer Actual answer (in particular when answer is not based on a QnA)
      */
-    private void saveQuestionAsked(String uuid, String question, String _classifications, String messageId, String remoteAddress, Date dateSubmitted, Context domain, String username, String answerUUID, String answer, double score, Double _scoreThreshold, PermissionStatus permissionStatus, String moderationStatus, ChannelType channelType, String channelRequestId, int offset) {
+    private void saveQuestionAsked(Context domain, AskedQuestion aq) {
         if (!domain.getAskedQuestionsDirectory().isDirectory()) {
             domain.getAskedQuestionsDirectory().mkdir();
         }
@@ -907,15 +907,15 @@ public class DataRepositoryService {
         // TODO: See com/wyona/katie/models/AskedQuestion.java
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode rootNode = mapper.createObjectNode();
-        rootNode.put("uuid", uuid);
+        rootNode.put("uuid", aq.getUUID());
         rootNode.put("domainId", domain.getId());
-        rootNode.put("question", question);
-        rootNode.put("qnaUuid", answerUUID);
-        rootNode.put("answer", answer);
-        rootNode.put("score", score);
+        rootNode.put("question", aq.getQuestion());
+        rootNode.put("qnaUuid", aq.getQnaUuid());
+        rootNode.put("answer", aq.getAnswer());
+        rootNode.put("score", aq.getScore());
 
         try {
-            File askedQuestionFile = getAskedQuestionFile(uuid, domain);
+            File askedQuestionFile = getAskedQuestionFile(aq.getUUID(), domain);
             mapper.writeValue(askedQuestionFile, rootNode);
         } catch (Exception e) {
             log.error(e.getMessage(), e);
@@ -1045,6 +1045,7 @@ public class DataRepositoryService {
 
     /**
      * @param classifications List of classifications
+     * @return string of classifications separated by a separator, e.g. "class1::class2::class3" or null when no classifications provided
      */
     private String sanitizeClassifications(List<String> classifications) {
         int MAX_DB_LENGTH = 100; // INFO: See V28_1__alter_question_table.sql
@@ -1644,7 +1645,7 @@ public class DataRepositoryService {
             String qnaUUID = rs.getString(QUESTION_ANSWER_UUID);
             double score = rs.getDouble(QUESTION_ANSWER_SCORE);
             Double scoreThreshold = rs.getDouble(QUESTION_ANSWER_SCORE_THRESHOLD);
-            String permissionStatus = rs.getString("PERMISSION_STATUS");
+            PermissionStatus permissionStatus = PermissionStatus.fromString(rs.getString("PERMISSION_STATUS"));
             String moderationStatus = rs.getString(QUESTION_MODERATION_STATUS);
 
             ChannelType channelType = ChannelType.valueOf(rs.getString(QUESTION_CHANNEL_TYPE));
@@ -1894,7 +1895,7 @@ public class DataRepositoryService {
             String qnaUUID = rs.getString(QUESTION_ANSWER_UUID);
             double score = rs.getDouble(QUESTION_ANSWER_SCORE);
             Double scoreThreshold = rs.getDouble(QUESTION_ANSWER_SCORE_THRESHOLD);
-            String permissionStatus = rs.getString("PERMISSION_STATUS");
+            PermissionStatus permissionStatus = PermissionStatus.fromString(rs.getString("PERMISSION_STATUS"));
             String moderationStatus = rs.getString(QUESTION_MODERATION_STATUS);
 
             ChannelType channelType = ChannelType.valueOf(rs.getString(QUESTION_CHANNEL_TYPE));

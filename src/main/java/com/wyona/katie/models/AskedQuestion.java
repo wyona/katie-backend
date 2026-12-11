@@ -26,7 +26,7 @@ public class AskedQuestion implements Serializable {
     private String qnaUUID;
     private double score;
     private Double scoreThreshold;
-    private String permissionStatus;
+    private PermissionStatus permissionStatus;
     private String moderationStatus;
 
     private ChannelType channelType;
@@ -63,10 +63,11 @@ public class AskedQuestion implements Serializable {
      * @param qnaUUID UUID of QnA / answer which was suggested by Katie
      * @param score Score of answer
      * @param scoreThreshold Score threshold applied at the time question was asked
+     * @param permissionStatus TODO
      * @param channelRequestId Channel request Id, e.g. "3139c14f-ae63-4fc4-abe2-adceb67988af"
      * @param offset Results offset when question was asked
      */
-    public AskedQuestion(String uuid, String domainId, String question, List<String> classifications, String remoteAddress, Date timestamp, String username, String qnaUUID, double score, Double scoreThreshold, String permissionStatus, String moderationStatus, ChannelType channelType, String channelRequestId, int offset) {
+    public AskedQuestion(String uuid, String domainId, String question, List<String> classifications, String remoteAddress, Date timestamp, String username, String qnaUUID, double score, Double scoreThreshold, PermissionStatus permissionStatus, String moderationStatus, ChannelType channelType, String channelRequestId, int offset) {
         this.uuid = uuid;
         this.domainId = domainId;
         this.question = question;
@@ -222,7 +223,7 @@ public class AskedQuestion implements Serializable {
     /**
      * Get permission status
      */
-    public String getPermissionStatus() {
+    public PermissionStatus getPermissionStatus() {
         return permissionStatus;
     }
 
