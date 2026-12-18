@@ -214,7 +214,7 @@ public class ConfigurationController {
 
         if (contextService.isAdmin()) {
             String[] domainIDs = contextService.getContextIDs();
-            ServerConfiguration config = new ServerConfiguration(katieEnv, katieVersion, domainIDs, defaultNerImplementation, questionClassificationImpl, defaultEmbeddings, defaultReRankImpl, defaultHostnameMailBody, iamOAuthAuthURL, iamOAuthScope, slackRedirectUri, microsoftRedirectUri, emailSenderCofig, emailSystemAdmin);
+            ServerConfiguration config = new ServerConfiguration(katieEnv, katieVersion, domainIDs, defaultNerImplementation, questionClassificationImpl, defaultEmbeddings, defaultReRankImpl, defaultHostnameMailBody, iamOAuthAuthURL, iamOAuthScope, slackRedirectUri, msClientId, microsoftRedirectUri, emailSenderCofig, emailSystemAdmin);
             return new ResponseEntity<>(config, HttpStatus.OK);
         } else {
             ServerConfigurationPublic configPublic = new ServerConfigurationPublic(katieEnv, katieVersion, defaultHostnameMailBody, iamOAuthAuthURL, iamOAuthScope, slackRedirectUri, msClientId, microsoftRedirectUri, emailSystemAdmin);
