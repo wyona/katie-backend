@@ -240,6 +240,8 @@
         "sign_out": "Abmelden",
         "sign_in": "Anmelden",
         "sign_in_using_jwt": "Mit JWT anmelden",
+        "continue_with_microsoft": "Weiter mit Microsoft",
+        "no_microsoft_account_login_with_katie_credentials": "Kein Microsoft-Konto? Melden Sie sich mit Ihren Katie-Zugangsdaten an ...",
         "domain_protected": "Domain '{{ domain_id }}' ist geschützt, bitte anmelden.",
         "overview_trained_questions_answers_protected": "Overview of trained questions/answers is protected, please sign in.",
         "overview_asked_questions_protected": "Overview of asked questions is protected, please sign in.",

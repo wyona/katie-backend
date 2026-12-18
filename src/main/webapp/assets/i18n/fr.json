@@ -240,6 +240,8 @@
         "sign_out": "Déconnexion",
         "sign_in": "Connecter",
         "sign_in_using_jwt": "Connectez-vous avec JWT",
+        "continue_with_microsoft": "Continuer avec Microsoft",
+        "no_microsoft_account_login_with_katie_credentials": "Pas de compte Microsoft ? Connectez-vous avec vos identifiants Katie ...",
         "domain_protected": "Le domaine '{{ domain_id }}' est protégé, veuillez vous connecter.",
         "overview_trained_questions_answers_protected": "L'aperçu des questions/réponses est protégé, veuillez vous connecter.",
         "overview_asked_questions_protected": "La vue d'ensemble des questions/réponses formées est protégée, veuillez vous connecter.",
