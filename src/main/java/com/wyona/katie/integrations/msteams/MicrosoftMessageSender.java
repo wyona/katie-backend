@@ -46,7 +46,7 @@ public class MicrosoftMessageSender extends CommonMessageSender  {
     private String grantType;
 
     @Value("${ms.client.id}")
-    private String clientId;
+    private String msClientId;
 
     @Value("${ms.client.secret}")
     private String clientSecret;
@@ -1105,7 +1105,7 @@ public class MicrosoftMessageSender extends CommonMessageSender  {
      * https://docs.microsoft.com/en-us/azure/bot-service/rest-api/bot-framework-rest-connector-authentication?view=azure-bot-service-4.0
      */
     private String getAccessToken() {
-        return authorizationService.getAccessAndIDToken(oauthUrl, grantType, clientId, clientSecret, null, null, scope).get(authorizationService.ACCESS_TOKEN);
+        return authorizationService.getAccessAndIDToken(oauthUrl, grantType, msClientId, clientSecret, null, null, scope).get(authorizationService.ACCESS_TOKEN);
     }
 
     /**
