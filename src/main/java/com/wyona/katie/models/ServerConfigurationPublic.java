@@ -15,7 +15,9 @@ public class ServerConfigurationPublic {
     private String version;
     private String defaultHostnameMailBody;
     private String defaultOAuthAuthorizationtUri;
+    private String defaultOAuthRedirectUri;
     private String defaultOAuthScope;
+    private String microsoftOAuthClientId;
     private String slackRedirectUri;
     private String microsoftRedirectUri;
     private String emailSystemAdmin;
@@ -32,12 +34,15 @@ public class ServerConfigurationPublic {
      * @param environment Environment where Katie is running, e.g. "cloud" or "on-premises"
      * @param emailSystemAdmin Email of system administrator
      */
-    public ServerConfigurationPublic(String environment, String version, String defaultHostnameMailBody, String defaultOAuthAuthorizationtUri, String defaultOAuthScope, String slackRedirectUri, String microsoftRedirectUri, String emailSystemAdmin) {
+    public ServerConfigurationPublic(String environment, String version, String defaultHostnameMailBody, String defaultOAuthAuthorizationtUri, String defaultOAuthScope, String slackRedirectUri, String msClientId, String microsoftRedirectUri, String emailSystemAdmin) {
         this.environment = environment;
         this.version = version;
         this.defaultHostnameMailBody = defaultHostnameMailBody;
         this.defaultOAuthAuthorizationtUri = defaultOAuthAuthorizationtUri;
+        // TODO: Replace endpoint '/oauth/openid/callback' (see OAuthController.java)
+        this.defaultOAuthRedirectUri = defaultHostnameMailBody + "/oauth/openid/callback";
         this.defaultOAuthScope = defaultOAuthScope;
+        this.microsoftOAuthClientId = msClientId;
         this.slackRedirectUri = slackRedirectUri;
         this.microsoftRedirectUri = microsoftRedirectUri;
         this.emailSystemAdmin = emailSystemAdmin;
@@ -72,10 +77,24 @@ public class ServerConfigurationPublic {
     }
 
     /**
+     *
+     */
+    public String getDefaultOAuthRedirectUri() {
+        return defaultOAuthRedirectUri;
+    }
+
+    /**
      * @return OAuth scope, e.g., "openid email profile"
      */
     public String getDefaultOAuthScope() {
         return defaultOAuthScope;
+    }
+
+    /**
+     *
+     */
+    public String getMicrosoftOAuthClientId() {
+        return microsoftOAuthClientId;
     }
 
     /**

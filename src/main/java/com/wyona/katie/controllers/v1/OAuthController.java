@@ -303,7 +303,8 @@ public class OAuthController {
         if (scope != null) {
             log.warn("Scope received by callback, but we use the following scope nevertheless: " + useScope);
         }
-        String redirectUri = "http://localhost:3080/oauth/openid/callback";
+        // TODO: Replace endpoint '/oauth/openid/callback' (see ServerConfigurationPublic.java)
+        String redirectUri = defaultHostnameMailBody + "/oauth/openid/callback";
         String username = getUsernameFromIssuer(useScope, grantType, clientId, code, redirectUri);
         log.info("Username: " + username);
 

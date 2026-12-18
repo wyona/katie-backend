@@ -217,7 +217,7 @@ public class ConfigurationController {
             ServerConfiguration config = new ServerConfiguration(katieEnv, katieVersion, domainIDs, defaultNerImplementation, questionClassificationImpl, defaultEmbeddings, defaultReRankImpl, defaultHostnameMailBody, iamOAuthAuthURL, iamOAuthScope, slackRedirectUri, microsoftRedirectUri, emailSenderCofig, emailSystemAdmin);
             return new ResponseEntity<>(config, HttpStatus.OK);
         } else {
-            ServerConfigurationPublic configPublic = new ServerConfigurationPublic(katieEnv, katieVersion, defaultHostnameMailBody, iamOAuthAuthURL, iamOAuthScope, slackRedirectUri, microsoftRedirectUri, emailSystemAdmin);
+            ServerConfigurationPublic configPublic = new ServerConfigurationPublic(katieEnv, katieVersion, defaultHostnameMailBody, iamOAuthAuthURL, iamOAuthScope, slackRedirectUri, msClientId, microsoftRedirectUri, emailSystemAdmin);
             return new ResponseEntity<>(configPublic, HttpStatus.OK);
             //return new ResponseEntity<>(new Error("Access denied", "FORBIDDEN"), HttpStatus.FORBIDDEN);
         }
