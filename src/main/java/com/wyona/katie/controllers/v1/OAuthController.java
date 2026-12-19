@@ -356,7 +356,7 @@ public class OAuthController {
             log.info("Shortname: " + shortname);
 
             JsonNode groupsNode = jwtService.getPayloadClaimNode(idToken, "groups");
-            if (groupsNode.isArray()) {
+            if (groupsNode != null && groupsNode.isArray()) {
                 for (int i = 0; i < groupsNode.size(); i++) {
                     log.info("Group: " + groupsNode.get(i).asText());
                 }
