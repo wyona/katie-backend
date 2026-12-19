@@ -47,6 +47,9 @@ public class OAuthController {
     @Value("${iam.oauth.auth}")
     private String iamOAuthAuthURL;
 
+    @Value("${ms.client.id}")
+    private String msClientId;
+
     @Value("${iam.oauth.token}")
     private String iamOAuthTokenURL;
 
@@ -189,6 +192,29 @@ public class OAuthController {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Location", redirectUri);
         return new ResponseEntity<>(headers, HttpStatus.TEMPORARY_REDIRECT);
+    }
+
+    /**
+     * Get state and Microsoft's authorization URL
+     */
+    @GetMapping(value = "/api/v1/oauth/microsoft/authhorize",
+            produces = MediaType.APPLICATION_JSON_VALUE)
+    @Operation(summary="Get state and Microsoft's authorization URL")
+    public ResponseEntity<?> getStateAndMicrosoftsAuthorizationURL(
+            HttpServletRequest request,
+            HttpServletResponse response) throws Exception  {
+
+        String state = iamService.generateState();
+        iamService.saveOAuthClientId(msClientId, state);
+
+        StringBuilder body = new StringBuilder("{");
+        body.append("\"state\":\"" + state + "\"");
+        body.append(",\"authorization-url\":\"" + iamOAuthAuthURL + "\"");
+        body.append(",\"client-id\":\"" + msClientId + "\"");
+        body.append(",\"scope\":\"" + iamOAuthScope + "\"");
+        body.append("}");
+
+        return new ResponseEntity<>(body.toString(), HttpStatus.OK);
     }
 
     /**

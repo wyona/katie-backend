@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
 import java.io.*;
 import java.nio.file.AccessDeniedException;
 import java.nio.file.Files;
+import java.security.SecureRandom;
 import java.util.*;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -685,6 +686,20 @@ public class IAMService {
     }
 
     /**
+     * Get a cryptographically secure random OAuth state
+     * @return state, e.g., "1HOhm--AYMXmYgrh3DohnrO9fH6OiBChVV87NGcYGaU"
+     */
+    public static String generateState() {
+        byte[] randomBytes = new byte[32];
+        SecureRandom SECURE_RANDOM = new SecureRandom();
+        SECURE_RANDOM.nextBytes(randomBytes);
+
+        return Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(randomBytes);
+    }
+
+    /**
      * Save client id associated with state
      * @param clientId Client Id, e.g., "1045897086839-7dhg0h1rbc9kdeklfdghtfj9r85p08dj.apps.googleusercontent.com" or "71098c9b-6ec0-483d-8c68-c98c7bef085e"
      * @param state State, e.g., "4dfa51ab3da5ab6efcad70bb4a5037dc37512ad3705e1a6201d0727552dace0b"
@@ -699,7 +714,7 @@ public class IAMService {
 
         // INFO: Save information temporarily
         ObjectMapper objectMapper = new ObjectMapper();
-        File oauthStateFile = new File(oauthStatesDataPath, state + ".json");
+        File oauthStateFile = new File(selfRegistrationRequestDir, state + ".json");
         BufferedWriter writer = new BufferedWriter(new FileWriter(oauthStateFile));
         objectMapper.writeValue(writer, infos);
         writer.close();
