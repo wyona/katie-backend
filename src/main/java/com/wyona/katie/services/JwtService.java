@@ -451,9 +451,9 @@ public class JwtService {
         try {
             JsonNode headerNode = mapper.readTree(chunk);
             JsonNode claimNode = headerNode.get(claim);
-            if (claimNode.isTextual()) {
+            if (claimNode != null && claimNode.isTextual()) {
                 return claimNode.asText();
-            } else if (claimNode.isArray()) {
+            } else if (claimNode != null && claimNode.isArray()) {
                 log.warn("Claim '" + claim + "' is an array!");
                 return null;
             } else {
