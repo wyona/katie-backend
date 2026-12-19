@@ -727,6 +727,9 @@ public class IAMService {
     public OAuthStateInfo getOAuthClientId(String state) throws Exception {
         ObjectMapper objectMapper = new ObjectMapper();
         File oauthStateFile = new File(oauthStatesDataPath, state + ".json");
+        if (!oauthStateFile.isFile()) {
+            throw new Exception("No such OAuth state file '" + oauthStateFile.getAbsolutePath() + "'!");
+        }
         BufferedReader reader = new BufferedReader(new FileReader(oauthStateFile));
         OAuthStateInfo info = objectMapper.readValue(reader, OAuthStateInfo.class);
         reader.close();
