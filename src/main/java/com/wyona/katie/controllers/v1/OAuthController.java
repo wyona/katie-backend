@@ -212,6 +212,8 @@ public class OAuthController {
         body.append(",\"authorization-url\":\"" + iamOAuthAuthURL + "\"");
         body.append(",\"client-id\":\"" + msClientId + "\"");
         body.append(",\"scope\":\"" + iamOAuthScope + "\"");
+        // TODO: Replace endpoint '/oauth/openid/callback' (see ServerConfigurationPublic.java)
+        body.append(",\"redirect-uri\":\"" + defaultHostnameMailBody + "/oauth/openid/callback" + "\"");
         body.append("}");
 
         return new ResponseEntity<>(body.toString(), HttpStatus.OK);
