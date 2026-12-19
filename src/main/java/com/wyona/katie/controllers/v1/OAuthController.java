@@ -308,7 +308,34 @@ public class OAuthController {
         String username = getUsernameFromIssuer(useScope, grantType, clientId, code, redirectUri);
         log.info("Username: " + username);
 
-        return new ResponseEntity<>(HttpStatus.OK);
+        if (username == null) {
+            log.error("No username could be retrieved from issuer '" + iamOAuthTokenURL + "'!");
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        }
+
+        User user = iamService.getUserByUsername(new Username(username), false, false);
+        if (user == null) {
+            log.error("No such user '" + username + "' registered within Katie!");
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+
+        if (!authenticationService.userIsSignedInBySession(request)) {
+            try {
+                // INFO: Identity was verified by the issuer (ID token), therefore login without password (similar to JWT and remember-me login)
+                authenticationService.login(request, user.getUsername(), null);
+                log.info("User '" + username + "' was signed in successfully using OAuth.");
+            } catch (Exception e) {
+                log.error("Login of user '" + username + "' failed: " + e.getMessage(), e);
+                return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+            }
+        } else {
+            log.info("User '" + authenticationService.getUsername() + "' has already a valid session.");
+        }
+
+        log.info("User '" + username + "' exists and is signed in, redirect to dashboard ...");
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Location", defaultHostnameMailBody + "/#/dashboard");
+        return new ResponseEntity<>(headers, HttpStatus.FOUND);
     }
 
     /**
