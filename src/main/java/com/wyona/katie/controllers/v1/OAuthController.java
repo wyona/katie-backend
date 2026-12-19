@@ -197,7 +197,7 @@ public class OAuthController {
     /**
      * Get state and Microsoft's authorization URL
      */
-    @GetMapping(value = "/api/v1/oauth/microsoft/authhorize",
+    @GetMapping(value = "/api/v1/oauth/microsoft/authorize",
             produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary="Get state and Microsoft's authorization URL")
     public ResponseEntity<?> getStateAndMicrosoftsAuthorizationURL(
